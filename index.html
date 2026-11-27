@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Text Translator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4338ca;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 13px;
+            background: #4338ca;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #312e81;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 15px;
+            background: #ecfdf5;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .error {
+            margin-top: 15px;
+            color: #dc2626;
+        }
+
+        .copy-btn {
+            background: #059669;
+        }
+
+        .copy-btn:hover {
+            background: #047857;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Text Translator</h1>
+
+        <p>Translate your text using Artificial Intelligence</p>
+
+        <form method="POST">
+
+            <label>Enter Your Text:</label>
+
+            <textarea
+                name="text"
+                placeholder="Enter text here..."
+                maxlength="5000"
+                required>{{ original_text }}</textarea>
+
+            <label>Select Target Language:</label>
+
+            <select name="language">
+
+                {% for lang in [
+                    'Hindi', 'English', 'French',
+                    'Spanish', 'German', 'Japanese',
+                    'Chinese', 'Arabic'
+                ] %}
+
+                <option value="{{ lang }}"
+                    {% if target_language == lang %}selected{% endif %}>
+                    {{ lang }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Translate Text</button>
+
+        </form>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if translated_text %}
+
+            <div class="result">
+
+                <h3>Translated Text:</h3>
+
+                <p id="translatedText" style="text-align:left;">
+                    {{ translated_text }}
+                </p>
+
+                <button
+                    type="button"
+                    class="copy-btn"
+                    onclick="copyTranslation()">
+                    Copy Translation
+                </button>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <script>
+        function copyTranslation() {
+
+            const text = document.getElementById(
+                "translatedText"
+            ).innerText;
+
+            navigator.clipboard.writeText(text)
+                .then(() => alert("Translation copied!"))
+                .catch(() => alert("Unable to copy text."));
+        }
+    </script>
+
+</body>
+</html>
